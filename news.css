@@ -1,0 +1,192 @@
+/* Стилі для розділу Новини */
+.news-page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.news-search-bar input {
+  background: #191a21;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: #fff;
+  padding: 10px 14px;
+  font: 12px Manrope, Arial, sans-serif;
+  width: 260px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.news-search-bar input:focus {
+  border-color: var(--accent);
+}
+.news-filter-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.news-tab {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #191a21;
+  color: #a0a1aa;
+  font: 600 11px Manrope, Arial, sans-serif;
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s, border-color 0.16s;
+}
+.news-tab:hover, .news-tab.selected {
+  background: var(--accent);
+  color: #121216;
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 22px;
+}
+.news-card {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(145deg, #181922, #13141b);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.news-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(244, 185, 66, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+.news-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.news-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(244, 185, 66, 0.12);
+  color: var(--accent);
+  border: 1px solid rgba(244, 185, 66, 0.25);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.news-date {
+  font-size: 10px;
+  color: #8c8d96;
+}
+.news-art {
+  font-size: 38px;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+}
+.news-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0 0 10px;
+  color: #fff;
+}
+.news-summary {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #b3b3bd;
+  margin: 0 0 16px;
+  flex-grow: 1;
+}
+.news-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.news-read-btn {
+  background: transparent;
+  border: 0;
+  color: var(--accent);
+  font: 700 11px Manrope, Arial, sans-serif;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.15s;
+}
+.news-read-btn:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+.news-notif-toggle {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+  color: #c7c7ce;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font: 600 10px Manrope, Arial, sans-serif;
+  cursor: pointer;
+  transition: all 0.16s;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.news-notif-toggle:hover {
+  background: rgba(244, 185, 66, 0.15);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.news-notif-toggle.subscribed {
+  background: var(--accent);
+  color: #151515;
+  border-color: var(--accent);
+}
+
+/* Модальне вікно новини */
+.news-dialog-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 16px;
+  font-size: 11px;
+  color: #8f9099;
+}
+.news-dialog-content {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #ceced6;
+  margin-bottom: 24px;
+}
+.news-dialog-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+@media (max-width: 600px) {
+  .news-page-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .news-search-bar input {
+    width: 100%;
+  }
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+}

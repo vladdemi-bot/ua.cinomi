@@ -5,16 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101116">
   <title>КіноСвіт — фільми та серіали</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4">
   <link rel="stylesheet" href="auth.css">
   <link rel="stylesheet" href="features.css">
   <link rel="stylesheet" href="profile.css">
   <link rel="stylesheet" href="rating-ui.css">
   <link rel="stylesheet" href="media-admin.css">
-  <link rel="stylesheet" href="search-ui.css">
+  <link rel="stylesheet" href="search-ui.css?v=6">
   <link rel="stylesheet" href="catalog-filters.css">
   <link rel="stylesheet" href="route-pages.css">
   <link rel="stylesheet" href="calendar.css">
+  <link rel="stylesheet" href="news.css?v=4">
+  <link rel="stylesheet" href="notifications.css?v=4">
+  <link rel="stylesheet" href="welcome.css?v=5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,14 +25,14 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#home" aria-label="КіноСвіт — головна"><span class="brand-mark">К</span>кіно<span>світ</span></a>
-    <nav class="main-nav" aria-label="Основна навігація"><a class="active" href="#home">Головна</a><a href="#movies" data-kind="movie">Фільми</a><a href="#series" data-kind="series">Серіали</a><a href="#anime" data-kind="anime">Аніме</a><a href="#cartoons" data-kind="cartoon">Мультфільми</a><a href="#calendar" class="calendar-nav" aria-label="Календар виходу" title="Календар виходу"><span aria-hidden="true">▦</span><span>Календар</span></a></nav>
+    <nav class="main-nav" aria-label="Основна навігація"><a class="active" href="#home">Головна</a><a href="#movies" data-kind="movie">Фільми</a><a href="#series" data-kind="series">Серіали</a><a href="#anime" data-kind="anime">Аніме</a><a href="#cartoons" data-kind="cartoon">Мультфільми</a><a href="#calendar" class="calendar-nav" aria-label="Календар виходу" title="Календар виходу"><span aria-hidden="true">▦</span><span>Календар</span></a><a href="#news" class="news-nav" aria-label="Новини кіно" title="Новини"><span aria-hidden="true">📰</span><span>Новини</span></a><a href="#notifications" class="notifications-nav" aria-label="Сповіщення" title="Сповіщення"><span aria-hidden="true">🔔</span><span>Сповіщення</span></a></nav>
     <div class="search-wrap"><label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Знайти фільм чи серіал..." aria-label="Пошук фільму" role="combobox" aria-autocomplete="list" aria-controls="searchSuggestions" aria-expanded="false" autocomplete="off"></label><div id="searchSuggestions" class="search-suggestions" role="listbox" hidden></div></div>
     <button class="admin-nav-button" id="adminNavButton" hidden>⚙ Адмін-панель</button><button class="account-button" id="accountButton"><span class="account-avatar">♙</span><span id="accountButtonText">Увійти</span></button>
   </header>
   <main id="home">
     <section class="home-carousel section-wrap" aria-label="Добірка фільмів"><div class="carousel-shelf"><div class="carousel-heading"><div><span class="eyebrow">ЩО ПОДИВИТИСЯ</span><h2>Добірка</h2></div></div><div class="carousel-stage"><button type="button" id="carouselPrev" class="carousel-arrow carousel-arrow-prev" aria-label="Попередні фільми добірки">‹</button><div class="carousel-track" id="homeCarousel"></div><button type="button" id="carouselNext" class="carousel-arrow carousel-arrow-next" aria-label="Наступні фільми добірки">›</button></div></div></section>
     <section class="hero" id="hero">
-      <div class="hero-content"><span class="eyebrow"><i></i> ВИБІР РЕДАКЦІЇ</span><h1>Історії, які<br>залишаються з тобою</h1><p>Знаходь улюблене кіно, відкривай нові світи та обирай, що подивитися сьогодні.</p><div class="hero-actions"><a class="button button-primary" href="#catalog">Дивитися каталог <span>→</span></a><button class="button button-quiet" id="heroTrailer">▶ Трейлер</button></div><div class="hero-meta"><span>★ 8.7</span><span>Фантастика</span><span>2024</span></div></div>
+      <div class="hero-content"><span class="eyebrow"><i></i> ВИБІР РЕДАКЦІЇ</span><h1>Історії, які<br>залишаються з тобою</h1><p>Знаходь улюблене кіно, відкривай нові світи та обирай, що подивитися сьогодні.</p><div class="hero-actions"><a class="button button-primary" href="#catalog">Дивитися каталог <span>→</span></a></div><div class="hero-meta"><span>★ 8.7</span><span>Фантастика</span><span>2024</span></div></div>
       <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="planet"></div><div class="hero-caption">НОВИЙ СВІТ<br><small>ПОЧИНАЄТЬСЯ ЗАРАЗ</small></div></div>
       <div class="hero-index">01 <span>/ 04</span></div>
     </section>
@@ -45,12 +48,87 @@
   <main id="searchPage" class="route-page" hidden><section class="section-wrap route-content"><a class="route-back" href="#home">← На головну</a><span class="eyebrow">КІНОСВІТ · ПОШУК</span><h1 id="searchPageTitle">Результати пошуку</h1><p id="searchPageSummary" class="route-summary"></p><div id="searchPageResults" class="route-results"></div></section></main>
   <main id="moviePage" class="route-page" hidden><section class="section-wrap route-content"><a class="route-back" href="#home">← До каталогу</a><div id="moviePageContent"></div></section></main>
   <main id="calendarPage" class="route-page" hidden><section class="calendar-page"><div class="calendar-page-heading"><div><span class="eyebrow">ПЛАНУЙ ПЕРЕГЛЯД</span><h1>Календар виходу</h1><p>Прем’єри, серії, озвучення та безкоштовний перегляд.</p></div><button type="button" class="calendar-notify-button" id="enableNotifications">♧ Увімкнути сповіщення</button></div><div id="calendarNotice" class="calendar-notice" role="status" hidden></div><div class="calendar-layout"><section class="calendar-board"><div class="calendar-month-toolbar"><button type="button" id="calendarPrev" aria-label="Попередній місяць">‹</button><h2 id="calendarMonthLabel"></h2><button type="button" id="calendarNext" aria-label="Наступний місяць">›</button><button type="button" id="calendarToday">Сьогодні</button></div><div class="calendar-weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span></div><div id="calendarDays" class="calendar-days"></div><div class="calendar-legend"><span><i class="legend-release"></i>Реліз / серія</span><span><i class="legend-dub"></i>Очікування / озвучення</span><span><i class="legend-free"></i>Безкоштовно</span></div></section><aside class="calendar-day-panel"><div class="calendar-day-heading"><span class="eyebrow">ОБРАНИЙ ДЕНЬ</span><h2 id="calendarSelectedDate"></h2></div><div id="calendarDayEvents" class="calendar-event-list"></div></aside></div><section class="calendar-follows"><div class="calendar-day-heading"><span class="eyebrow">ТВОЇ ПІДПИСКИ</span><h2>За чим стежиш</h2></div><p>Підсвічуємо період очікування лише для обраних серіалів; безкоштовний перегляд позначений зеленим.</p><div id="calendarFollowList" class="calendar-follow-list"></div></section></section></main>
+  <main id="newsPage" class="route-page" hidden>
+    <section class="section-wrap route-content">
+      <a class="route-back" href="#home">← На головну</a>
+      <div class="news-page-heading">
+        <div>
+          <span class="eyebrow">СВІТ КІНО · АНОНСИ ТА РЕЛІЗИ</span>
+          <h1>Новини та анонси</h1>
+          <p class="route-summary">Головні події кіноіндустрії, майбутні прем'єри, кастинг та офіційні анонси.</p>
+        </div>
+        <div class="news-search-bar">
+          <input type="search" id="newsSearchInput" placeholder="Пошук у новинах..." aria-label="Пошук новин">
+        </div>
+      </div>
+      <div class="news-filter-tabs" role="group" aria-label="Категорії новин">
+        <button class="news-tab selected" data-news-category="all">Усі новини</button>
+        <button class="news-tab" data-news-category="announcement">Анонси</button>
+        <button class="news-tab" data-news-category="release">Релізи</button>
+        <button class="news-tab" data-news-category="trailer">Трейлери</button>
+        <button class="news-tab" data-news-category="casting">Кастинг</button>
+      </div>
+      <div id="newsGrid" class="news-grid"></div>
+      <p class="empty-state" id="newsEmpty" hidden>Новин за обраними критеріями не знайдено.</p>
+    </section>
+  </main>
+  <main id="notificationsPage" class="route-page" hidden>
+    <section class="section-wrap route-content">
+      <a class="route-back" href="#home">← На головну</a>
+      <div class="notifications-page-heading">
+        <div>
+          <span class="eyebrow">ТВІЙ ЦЕНТР ОНОВЛЕНЬ</span>
+          <h1>Сповіщення та релізи</h1>
+          <p class="route-summary">Отримуй нагадування про прем'єри, вихід нових серій, українське озвучення та гарячі новини.</p>
+        </div>
+        <div class="notifications-head-actions">
+          <button type="button" class="button button-quiet" id="notifEnablePush">🔔 Системні сповіщення</button>
+          <button type="button" class="button button-quiet" id="notifMarkAllRead">✓ Прочитати всі</button>
+          <button type="button" class="button button-primary" id="notifAddCustomBtn">+ Своє нагадування</button>
+        </div>
+      </div>
+      <div id="notificationsStatusNotice" class="calendar-notice" role="status" hidden></div>
+      <div class="notifications-filter-bar">
+        <div class="notifications-tabs" role="group" aria-label="Фільтр сповіщень">
+          <button class="notif-tab selected" data-filter="all">Всі <span class="notif-pill" id="notifCountAll">0</span></button>
+          <button class="notif-tab" data-filter="unread">Непрочитані <span class="notif-pill" id="notifCountUnread">0</span></button>
+          <button class="notif-tab" data-filter="release">Релізи та серії</button>
+          <button class="notif-tab" data-filter="announcement">Анонси та новини</button>
+          <button class="notif-tab" data-filter="dub">Озвучення</button>
+          <button class="notif-tab" data-filter="follows">Мої підписки</button>
+        </div>
+      </div>
+      <div id="notificationsList" class="notifications-list"></div>
+      <p class="empty-state" id="notificationsEmpty" hidden>Немає сповіщень у цій категорії.</p>
+    </section>
+  </main>
   <footer><a class="brand" href="#home"><span class="brand-mark">К</span>кіно<span>світ</span></a><p>Твій простір для хорошого кіно.</p><span>© 2026 КіноСвіт</span></footer>
   <dialog id="movieDialog" class="movie-dialog"><button class="dialog-close" aria-label="Закрити">×</button><div id="dialogBody"></div></dialog>
   <dialog id="authDialog" class="auth-dialog"><button class="dialog-close" id="authClose" aria-label="Закрити">×</button><div class="auth-content"><span class="eyebrow">ТВІЙ КІНОПРОФІЛЬ</span><h2 id="authTitle">Раді бачити!</h2><p class="auth-intro" id="authIntro">Увійди або створи акаунт, щоб мати свій профіль.</p><div class="auth-tabs"><button class="auth-tab active" data-mode="login">Вхід</button><button class="auth-tab" data-mode="register">Реєстрація</button></div><form id="authForm"><label id="nameField" hidden>Ім’я<input id="nameInput" autocomplete="name" maxlength="30" placeholder="Як до тебе звертатися?"></label><label>Електронна пошта<input id="emailInput" type="email" autocomplete="email" required placeholder="name@example.com"></label><label>Пароль<input id="passwordInput" type="password" autocomplete="current-password" required minlength="6" placeholder="Щонайменше 6 символів"></label><p class="auth-error" id="authError" role="alert"></p><button class="button button-primary auth-submit" id="authSubmit">Увійти</button></form><div id="profilePanel" hidden></div><p class="auth-footnote">Профіль і активність зберігаються лише у цьому браузері.</p></div></dialog>
   <dialog id="adminDialog" class="admin-dialog"><button class="dialog-close" id="adminClose" aria-label="Закрити">×</button><div class="admin-content"><span class="eyebrow">АДМІНІСТРУВАННЯ</span><h2>Керування каталогом</h2><div class="admin-columns"><section><div class="admin-list-heading"><h3>Фільми та серіали</h3><button type="button" id="adminNew">+ Додати</button></div><div id="adminMovieList" class="admin-movie-list"></div></section><form id="adminMovieForm"><h3 id="adminFormTitle">Додати фільм</h3><input type="hidden" name="id"><label>Назва<input name="title" required maxlength="100"></label><label>Оригінальна назва<input name="original" maxlength="100"></label><div class="admin-form-row"><label>Рік<input name="year" type="number" min="1888" max="2100" required></label><label>Жанр<select name="genre"><option>Фантастика</option><option>Драма</option><option>Пригоди</option><option>Комедія</option><option>Трилер</option><option>Анімація</option></select></label></div><label>Тип<select name="type"><option value="movie">Фільм</option><option value="series">Серіал</option></select></label><label>Озвучення<input name="audio" maxlength="160" placeholder="Українська, Англійська"><small>Вкажи кілька варіантів через кому.</small></label><div class="admin-form-row"><label>Позначка<input name="tag" maxlength="20" placeholder="НОВИНКА"></label><label>Емодзі обкладинки<input name="art" maxlength="8" placeholder="🎬"></label></div><label>Посилання на обкладинку<input name="cover" type="url" placeholder="https://..." autocomplete="url"></label><div id="coverPreview" class="cover-preview" hidden></div><label>Опис<textarea name="description" rows="3" maxlength="800"></textarea></label><label>Посилання на трейлер<input name="trailer" type="text" maxlength="3000" placeholder="Встав посилання або повний код iframe" autocomplete="off"></label><p class="admin-field-hint">Можна вставити посилання або повний код iframe; підтримуються YouTube, Vimeo та прямі відеофайли.</p><label>Посилання на повне відео<input name="video" type="url" placeholder="https://..." autocomplete="url"></label><p id="adminSavedMessage" class="admin-saved-message" aria-live="polite"></p><button class="button button-primary" id="adminSave" type="submit">Додати до каталогу</button></form></div><section class="admin-calendar"><div><span class="eyebrow">РОЗКЛАД САЙТУ</span><h3>Події календаря</h3><p>Додавай прем’єри, серії, вихід озвучення та старт безкоштовного перегляду.</p></div><div id="adminCalendarEventList" class="admin-calendar-event-list"></div><form id="adminCalendarForm" class="admin-calendar-form"><h4 id="adminCalendarFormTitle">Додати подію</h4><input type="hidden" name="id"><label>Фільм або серіал<select name="movieId" required></select></label><label>Тип події<select name="kind"><option value="release">Прем’єра фільму</option><option value="episode">Вихід серії</option><option value="dub">Вихід озвучення</option><option value="free">Безкоштовний перегляд</option></select></label><div class="admin-form-row"><label>Дата<input type="date" name="date" required></label><label>Час (за Києвом)<input type="time" name="time"></label></div><div class="admin-form-row"><label>Сезон<input type="number" name="season" min="1" placeholder="1"></label><label>Серія<input type="number" name="episode" min="1" placeholder="1"></label></div><label>Скільки днів орієнтовно потрібно на озвучення<input type="number" name="dubDays" min="0" max="30" placeholder="Наприклад: 2"><small>Для серії аніме календар позначить прогнозовану дату виходу озвучення.</small></label><label>Озвучення<select name="audio"><option value="">Не стосується</option></select></label><label>Орієнтовний час озвучення<input type="text" name="eta" maxlength="80" placeholder="Наприклад: близько 20:00"></label><label>Примітка<input name="note" maxlength="180" placeholder="Деталі події"></label><p id="adminCalendarSaved" class="admin-saved-message" aria-live="polite"></p><div class="admin-form-actions"><button type="submit" class="button button-primary" id="adminCalendarSave">Зберегти подію</button><button type="button" class="button button-quiet" id="adminCalendarCancel" hidden>Скасувати</button></div></form></section><p class="admin-note">Каталог, календар і профілі зберігаються у цьому браузері.</p></div></dialog>
-  <script src="app.js"></script>
-  <script src="calendar.js"></script>
-  <script src="auth.js"></script>
+  <dialog id="newsDetailDialog" class="movie-dialog"><button class="dialog-close" id="newsDetailClose" aria-label="Закрити">×</button><div id="newsDetailBody" class="dialog-content"></div></dialog>
+  <dialog id="customReminderDialog" class="admin-dialog"><button class="dialog-close" id="customReminderClose" aria-label="Закрити">×</button><div class="admin-content"><span class="eyebrow">ОСОБИСТЕ НАГАДУВАННЯ</span><h2>Додати сповіщення</h2><form id="customReminderForm" class="custom-reminder-form"><label>Назва події або релізу<input name="title" required maxlength="120" placeholder="Наприклад: Прем'єра «Дюна 3» чи новий сезон"></label><div class="admin-form-row"><label>Дата сповіщення<input type="date" name="date" required></label><label>Час<input type="time" name="time" value="10:00"></label></div><div class="admin-form-row"><label>Тип події<select name="kind"><option value="announcement">Анонс</option><option value="release">Прем'єра</option><option value="episode">Нова серія</option><option value="dub">Вихід озвучення</option></select></label><label>Прив'язати фільм (необов'язково)<select name="movieId" id="reminderMovieSelect"><option value="">Без прив'язки</option></select></label></div><label>Коментар / примітка<textarea name="note" rows="2" maxlength="300" placeholder="Чому це важливо або де дивитися..."></textarea></label><button class="button button-primary" type="submit">Зберегти нагадування</button></form></div></dialog>
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <div id="welcomeBanner" class="welcome-banner" hidden aria-live="polite">
+    <button type="button" class="welcome-close" id="welcomeClose" aria-label="Закрити привітання">✕</button>
+    <div class="welcome-header">
+      <div class="welcome-icon" id="welcomeIcon">🎬</div>
+      <div>
+        <span class="welcome-eyebrow" id="welcomeEyebrow">КІНОСВІТ ВІТАЄ</span>
+        <h3 class="welcome-title" id="welcomeTitle">Ласкаво просимо!</h3>
+      </div>
+    </div>
+    <p class="welcome-message" id="welcomeMessage">Твій простір для хорошого кіно, серіалів та аніме. Обирай улюблені фільми та слідкуй за релізами й новинами.</p>
+    <div class="welcome-actions" id="welcomeActions">
+      <a href="#catalog" class="button button-primary welcome-btn" id="welcomePrimaryBtn">До каталогу <span>→</span></a>
+      <a href="#news" class="button button-quiet welcome-btn" id="welcomeSecondaryBtn">Новини релізів</a>
+    </div>
+  </div>
+  <script src="app.js?v=5"></script>
+  <script src="calendar.js?v=5"></script>
+  <script src="news.js?v=5"></script>
+  <script src="notifications.js?v=5"></script>
+  <script src="welcome.js?v=5"></script>
+  <script src="auth.js?v=5"></script>
 </body>
 </html>

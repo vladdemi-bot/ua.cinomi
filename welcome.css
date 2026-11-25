@@ -1,0 +1,136 @@
+/* Стилі для вітального віконця сповіщення КіноСвіт */
+.welcome-banner {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  max-width: 430px;
+  width: calc(100vw - 40px);
+  background: linear-gradient(145deg, rgba(26, 27, 36, 0.98), rgba(16, 17, 23, 0.98));
+  border: 1px solid rgba(244, 185, 66, 0.45);
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.7), 0 0 30px rgba(244, 185, 66, 0.15);
+  border-radius: 16px;
+  padding: 22px 24px;
+  z-index: 10000;
+  backdrop-filter: blur(14px);
+  animation: welcomePopIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: transform 0.3s, opacity 0.3s;
+}
+.welcome-banner[hidden] {
+  display: none !important;
+}
+.welcome-banner.hiding {
+  animation: welcomePopOut 0.3s forwards;
+}
+.welcome-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #a5a6b0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  line-height: 1;
+  transition: all 0.15s;
+}
+.welcome-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  border-color: var(--accent);
+}
+.welcome-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.welcome-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(244, 185, 66, 0.15);
+  border: 1px solid rgba(244, 185, 66, 0.35);
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+.welcome-eyebrow {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 3px;
+}
+.welcome-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.25;
+}
+.welcome-message {
+  margin: 0 0 18px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: #c7c7d1;
+}
+.welcome-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.welcome-btn {
+  padding: 10px 16px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  border-radius: 8px !important;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+@keyframes welcomePopIn {
+  from {
+    transform: translateY(60px) scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes welcomePopOut {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(60px) scale(0.92);
+    opacity: 0;
+  }
+}
+@media (max-width: 520px) {
+  .welcome-banner {
+    bottom: 14px;
+    right: 14px;
+    left: 14px;
+    width: auto;
+    padding: 18px;
+  }
+  .welcome-actions {
+    flex-direction: column;
+  }
+  .welcome-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
