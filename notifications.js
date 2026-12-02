@@ -1,12 +1,15 @@
-// Модуль сповіщень та анонсів для КіноСвіт
+// Модуль сповіщень, власних нагадувань та анонсів для КіноСвіт
 (() => {
   const READ_KEY = 'kinosvit_notifications_read_v1';
   const DISMISSED_KEY = 'kinosvit_notifications_dismissed_v1';
   const CUSTOM_REMINDERS_KEY = 'kinosvit_custom_reminders_v1';
+  const SENT_REMINDERS_KEY = 'kinosvit_sent_custom_reminders_v1';
   const CALENDAR_EVENTS_KEY = 'kinosvit_calendar_events_v1';
   const FOLLOW_KEY = 'kinosvit_calendar_follows_v1';
+  const DELIVERED_SESSION_KEY = 'kinosvit_unread_delivered_v2';
 
   let activeFilter = 'all';
+  let lastAuthKey = null;
 
   function read(key, fallback) {
     try {
@@ -26,8 +29,20 @@
     }[c]));
   }
 
+  function localIsoDate(date = new Date()) {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  }
+
+  function localTimeHHMM(date = new Date()) {
+    return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+  }
+
   function user() {
     return window.KinoAuth?.current?.() || null;
+  }
+
+  function authKey() {
+    return (user()?.email || 'guest').toLowerCase();
   }
 
   function userFollows() {
@@ -40,6 +55,7 @@
   }
 
   function markAsRead(id) {
+    if (!id) return;
     const list = getReadIds();
     if (!list.includes(id)) {
       list.push(id);
@@ -50,8 +66,8 @@
   }
 
   function markAsUnread(id) {
-    let list = getReadIds();
-    list = list.filter(item => item !== id);
+    if (!id) return;
+    const list = getReadIds().filter(item => item !== id);
     write(READ_KEY, list);
     updateBadge();
     render();
@@ -61,6 +77,7 @@
     const all = collectNotifications();
     const allIds = all.map(n => n.id);
     write(READ_KEY, allIds);
+    clearDigestToasts();
     showToast('✓ Усі прочитано', 'Всі сповіщення позначено як прочитані', '✓');
     updateBadge();
     render();
@@ -71,10 +88,17 @@
   }
 
   function dismissNotification(id) {
-    const list = getDismissedIds();
-    if (!list.includes(id)) {
-      list.push(id);
-      write(DISMISSED_KEY, list);
+    if (!id) return;
+    if (id.startsWith('notif-cust-')) {
+      const rawId = id.slice('notif-cust-'.length);
+      const customList = getCustomReminders().filter(r => String(r.id) !== rawId);
+      write(CUSTOM_REMINDERS_KEY, customList);
+    } else {
+      const list = getDismissedIds();
+      if (!list.includes(id)) {
+        list.push(id);
+        write(DISMISSED_KEY, list);
+      }
     }
     updateBadge();
     render();
@@ -84,13 +108,104 @@
     return read(CUSTOM_REMINDERS_KEY, []);
   }
 
-  function saveCustomReminder(reminder) {
+  function getSentReminderIds() {
+    return read(SENT_REMINDERS_KEY, []);
+  }
+
+  function markReminderSent(rawId) {
+    const sent = getSentReminderIds();
+    if (!sent.includes(rawId)) {
+      sent.push(rawId);
+      write(SENT_REMINDERS_KEY, sent);
+    }
+  }
+
+  function sendReminderPopup(rem, { prefix = '⏰ Нагадування' } = {}) {
+    const movies = window.KinoApp?.movies?.() || [];
+    const movie = rem.movieId ? movies.find(m => Number(m.id) === Number(rem.movieId)) : null;
+    const bodyText = rem.note
+      ? `${rem.title} — ${rem.note}`
+      : `${rem.title} (${rem.date}${rem.time ? ' о ' + rem.time : ''})`;
+
+    const actions = [];
+    if (movie) {
+      actions.push({
+        label: 'До фільму →',
+        href: `#movie/${movie.id}`,
+        primary: true
+      });
+    } else {
+      actions.push({
+        label: 'У сповіщення →',
+        href: '#notifications',
+        primary: true
+      });
+    }
+    actions.push({
+      label: '✓ Прочитано',
+      onClick: () => markAsRead(`notif-cust-${rem.id}`)
+    });
+
+    showToast(prefix, bodyText, movie?.art || '⏰', {
+      duration: 12000,
+      actions
+    });
+
+    if ('Notification' in window && Notification.permission === 'granted') {
+      try {
+        new Notification(`КіноСвіт · ${rem.title}`, { body: bodyText });
+      } catch {
+        // Ігноруємо обмеження середовища без фокусу/SW
+      }
+    }
+  }
+
+  function saveCustomReminder(reminder, notifyNow = true) {
     const list = getCustomReminders();
     list.unshift(reminder);
     write(CUSTOM_REMINDERS_KEY, list);
-    showToast('🔔 Нагадування додано', `Створено сповіщення: «${reminder.title}»`, '📅');
+
+    const scheduledMs = new Date(`${reminder.date}T${reminder.time || '00:00'}:00`).getTime();
+    const isDueNow = Number.isFinite(scheduledMs) && scheduledMs <= Date.now() + 60000;
+
+    if (notifyNow || isDueNow) {
+      if (isDueNow) markReminderSent(reminder.id);
+      sendReminderPopup(reminder, { prefix: '🔔 Моє нагадування' });
+    } else {
+      showToast(
+        '📅 Нагадування заплановано',
+        `«${reminder.title}» — сповіщення прийде ${reminder.date} о ${reminder.time || '10:00'}`,
+        '⏰',
+        { duration: 7000 }
+      );
+    }
+
     updateBadge();
     render();
+  }
+
+  function checkDueReminders() {
+    const now = Date.now();
+    const sent = getSentReminderIds();
+    const list = getCustomReminders();
+    const triggeredIds = [];
+    let changed = false;
+
+    for (const rem of list) {
+      if (sent.includes(rem.id)) continue;
+      const dueMs = new Date(`${rem.date}T${rem.time || '00:00'}:00`).getTime();
+      if (Number.isFinite(dueMs) && dueMs <= now) {
+        sent.push(rem.id);
+        changed = true;
+        triggeredIds.push(`notif-cust-${rem.id}`);
+        sendReminderPopup(rem, { prefix: '⏰ Час нагадування' });
+      }
+    }
+
+    if (changed) {
+      write(SENT_REMINDERS_KEY, sent);
+    }
+    return triggeredIds;
   }
 
   function collectNotifications() {
@@ -163,7 +278,6 @@
       const isSub = newsSubs.includes(item.id);
       const isAnnouncement = item.category === 'announcement' || item.tag === 'АНОНС';
 
-      // Показуємо всі анонси та новини, на які користувач підписався, або всі свіжі релізи
       notifications.push({
         id,
         rawId: item.id,
@@ -196,17 +310,18 @@
       notifications.push({
         id,
         rawId: rem.id,
+        isCustom: true,
         movieId: rem.movieId,
         kind: rem.kind || 'announcement',
         badge: 'МОЄ СПОВІЩЕННЯ',
         badgeType: 'badge-followed',
         art: movie?.art || '⏰',
         title: rem.title,
-        text: rem.note || `Заплановано на ${rem.date} ${rem.time || ''}`,
+        text: rem.note || `Заплановано на ${rem.date}${rem.time ? ' о ' + rem.time : ''}`,
         date: rem.date,
         time: rem.time || '',
         link: movie ? `#movie/${movie.id}` : '#notifications',
-        linkLabel: movie ? 'До фільму →' : 'Деталі →',
+        linkLabel: movie ? 'До фільму →' : 'Показати вікно',
         isFollowed: true,
         isRead: readIds.includes(id),
         timestamp: new Date(`${rem.date}T${rem.time || '10:00'}:00`).getTime() || Date.now()
@@ -233,6 +348,13 @@
   }
 
   function renderCard(n) {
+    let primaryAction = `<a href="${esc(n.link)}" class="notif-action-btn primary">${esc(n.linkLabel)}</a>`;
+    if (n.newsId) {
+      primaryAction = `<button type="button" class="notif-action-btn primary" data-open-news="${esc(n.newsId)}">Читати новину →</button>`;
+    } else if (n.isCustom && !n.movieId) {
+      primaryAction = `<button type="button" class="notif-action-btn primary" data-trigger-reminder="${esc(n.rawId)}">🔔 Показати вікно</button>`;
+    }
+
     return `
       <article class="notification-card ${n.isRead ? '' : 'is-unread'}" data-notif-id="${esc(n.id)}">
         <div class="notification-icon-wrap" aria-hidden="true">
@@ -248,7 +370,7 @@
           <p class="notification-text">${esc(n.text)}</p>
         </div>
         <div class="notification-actions">
-          ${n.newsId ? `<button type="button" class="notif-action-btn primary" data-open-news="${esc(n.newsId)}">Читати новину →</button>` : `<a href="${esc(n.link)}" class="notif-action-btn primary">${esc(n.linkLabel)}</a>`}
+          ${primaryAction}
           <button type="button" class="notif-action-btn" data-toggle-read="${esc(n.id)}" title="${n.isRead ? 'Позначити як нове' : 'Позначити як прочитане'}">
             ${n.isRead ? 'Непрочитане' : '✓ Прочитано'}
           </button>
@@ -279,7 +401,6 @@
     listContainer.innerHTML = filtered.map(renderCard).join('');
     if (emptyState) emptyState.hidden = filtered.length > 0;
 
-    // Обробники
     listContainer.querySelectorAll('[data-toggle-read]').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.toggleRead;
@@ -302,37 +423,164 @@
       });
     });
 
+    listContainer.querySelectorAll('[data-trigger-reminder]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const rem = getCustomReminders().find(r => String(r.id) === String(btn.dataset.triggerReminder));
+        if (rem) {
+          sendReminderPopup(rem, { prefix: '🔔 Моє нагадування' });
+        }
+      });
+    });
+
     updateBadge();
   }
 
-  function showToast(title, message, icon = '🔔') {
+  function removeToast(toast) {
+    if (!toast || !toast.isConnected) return;
+    toast.classList.add('hiding');
+    window.setTimeout(() => toast.remove(), 240);
+  }
+
+  function clearDigestToasts() {
+    document.querySelectorAll('#toastContainer [data-unread-digest="1"]').forEach(el => removeToast(el));
+  }
+
+  function showToast(title, message, icon = '🔔', options = {}) {
     const container = document.querySelector('#toastContainer');
-    if (!container) return;
+    if (!container) return null;
 
     const toast = document.createElement('div');
-    toast.className = 'toast-card';
+    toast.className = `toast-card${options.className ? ' ' + options.className : ''}`;
+    if (options.isDigest) toast.dataset.unreadDigest = '1';
+
     toast.innerHTML = `
       <div class="toast-icon">${esc(icon)}</div>
       <div class="toast-body">
         <div class="toast-title">${esc(title)}</div>
         <div class="toast-message">${esc(message)}</div>
+        ${options.actions?.length ? '<div class="toast-actions"></div>' : ''}
       </div>
-      <button class="toast-close" aria-label="Закрити">×</button>
+      <button type="button" class="toast-close" aria-label="Закрити">×</button>
     `;
 
-    toast.querySelector('.toast-close').addEventListener('click', () => {
-      toast.classList.add('hiding');
-      window.setTimeout(() => toast.remove(), 250);
-    });
+    if (options.actions?.length) {
+      const actionsWrap = toast.querySelector('.toast-actions');
+      options.actions.forEach(action => {
+        const el = document.createElement(action.href ? 'a' : 'button');
+        el.className = `toast-action-btn${action.primary ? ' primary' : ''}`;
+        el.textContent = action.label;
+        if (action.href) {
+          el.setAttribute('href', action.href);
+          el.addEventListener('click', () => {
+            action.onClick?.();
+            if (!action.keepOpen) removeToast(toast);
+          });
+        } else {
+          el.type = 'button';
+          el.addEventListener('click', () => {
+            action.onClick?.();
+            if (!action.keepOpen) removeToast(toast);
+          });
+        }
+        actionsWrap.append(el);
+      });
+    }
 
+    toast.querySelector('.toast-close')?.addEventListener('click', () => removeToast(toast));
     container.appendChild(toast);
 
-    window.setTimeout(() => {
-      if (toast.isConnected) {
-        toast.classList.add('hiding');
-        window.setTimeout(() => toast.remove(), 250);
+    const duration = options.duration !== undefined ? options.duration : 5000;
+    if (duration > 0) {
+      window.setTimeout(() => removeToast(toast), duration);
+    }
+
+    return toast;
+  }
+
+  function deliverUnreadNotifications({ force = false, excludeIds = [] } = {}) {
+    const key = authKey();
+    const delivered = readSessionMap();
+    if (!force && delivered[key]) return;
+
+    const unread = collectNotifications().filter(n => !n.isRead && !excludeIds.includes(n.id));
+    delivered[key] = true;
+    sessionStorage.setItem(DELIVERED_SESSION_KEY, JSON.stringify(delivered));
+
+    if (!unread.length) return;
+
+    clearDigestToasts();
+
+    const currentUser = user();
+    const headerTitle = currentUser
+      ? `🔔 Сповіщення для ${currentUser.name} (${unread.length})`
+      : `🔔 Непрочитані сповіщення (${unread.length})`;
+
+    showToast(
+      headerTitle,
+      `Усі непрочитані оновлення (${unread.length}) готові до перегляду.`,
+      '🔔',
+      {
+        isDigest: true,
+        className: 'toast-digest',
+        duration: 22000,
+        actions: [
+          { label: 'Відкрити всі →', href: '#notifications', primary: true, onClick: clearDigestToasts },
+          { label: '✓ Прочитати всі', onClick: markAllAsRead },
+          { label: 'Закрити все', onClick: clearDigestToasts }
+        ]
       }
-    }, 4500);
+    );
+
+    unread.forEach(item => {
+      const actions = [];
+      if (item.newsId) {
+        actions.push({
+          label: 'Читати →',
+          primary: true,
+          onClick: () => {
+            markAsRead(item.id);
+            window.KinoNews?.openNewsDetail?.(item.newsId);
+          }
+        });
+      } else if (item.isCustom && !item.movieId) {
+        actions.push({
+          label: 'У сповіщення →',
+          href: '#notifications',
+          primary: true,
+          onClick: () => markAsRead(item.id)
+        });
+      } else {
+        actions.push({
+          label: item.linkLabel || 'Відкрити →',
+          href: item.link || '#notifications',
+          primary: true,
+          onClick: () => markAsRead(item.id)
+        });
+      }
+      actions.push({
+        label: '✓ Прочитано',
+        onClick: () => markAsRead(item.id)
+      });
+
+      showToast(
+        `${item.badge}: ${item.title}`,
+        item.text,
+        item.art || '🔔',
+        {
+          isDigest: true,
+          duration: 22000,
+          actions
+        }
+      );
+    });
+  }
+
+  function readSessionMap() {
+    try {
+      return JSON.parse(sessionStorage.getItem(DELIVERED_SESSION_KEY)) || {};
+    } catch {
+      return {};
+    }
   }
 
   function populateMovieSelect() {
@@ -367,11 +615,11 @@
       populateMovieSelect();
       customForm?.reset();
       const dateInput = customForm?.querySelector('[name="date"]');
-      if (dateInput) {
-        const tomorrow = new Date();
-        tomorrow.setDate(tomorrow.getDate() + 1);
-        dateInput.value = tomorrow.toISOString().split('T')[0];
-      }
+      const timeInput = customForm?.querySelector('[name="time"]');
+      const notifyCheck = customForm?.querySelector('[name="notifyNow"]');
+      if (dateInput) dateInput.value = localIsoDate();
+      if (timeInput) timeInput.value = localTimeHHMM();
+      if (notifyCheck) notifyCheck.checked = true;
       customDialog?.showModal();
     });
 
@@ -383,16 +631,20 @@
     customForm?.addEventListener('submit', (e) => {
       e.preventDefault();
       const data = new FormData(customForm);
+      const titleText = String(data.get('title') || '').trim();
+      if (!titleText) return;
+
       const reminder = {
         id: 'cust-' + Date.now(),
-        title: String(data.get('title')).trim(),
-        date: String(data.get('date')),
-        time: String(data.get('time') || '10:00'),
+        title: titleText,
+        date: String(data.get('date') || localIsoDate()),
+        time: String(data.get('time') || localTimeHHMM()),
         kind: String(data.get('kind') || 'announcement'),
         movieId: data.get('movieId') ? Number(data.get('movieId')) : null,
         note: String(data.get('note') || '').trim()
       };
-      saveCustomReminder(reminder);
+      const notifyNow = data.get('notifyNow') !== null;
+      saveCustomReminder(reminder, notifyNow);
       customDialog?.close();
     });
 
@@ -426,19 +678,33 @@
           }
           showToast('Сповіщення', 'Працюють на сторінці КіноСвіт', 'ℹ️');
         }
-      } catch (err) {
+      } catch {
         if (notice) {
           notice.hidden = false;
           notice.textContent = 'Сповіщення працюють на сайті.';
         }
+        showToast('Сповіщення', 'Працюють на сторінці КіноСвіт', 'ℹ️');
       }
     });
+  }
+
+  function onStartup() {
+    lastAuthKey = authKey();
+    updateBadge();
+    if (location.hash === '#notifications') {
+      render();
+    }
+    window.setTimeout(() => {
+      const triggered = checkDueReminders();
+      deliverUnreadNotifications({ excludeIds: triggered });
+    }, 550);
   }
 
   window.KinoNotifications = {
     render,
     updateBadge,
     showToast,
+    deliverUnreadNotifications,
     refreshNotifications: () => {
       updateBadge();
       render();
@@ -446,8 +712,24 @@
   };
 
   initListeners();
-  updateBadge();
-  if (location.hash === '#notifications') {
+
+  window.addEventListener('authchange', () => {
+    const nextKey = authKey();
+    const loggedInNow = Boolean(user()) && nextKey !== lastAuthKey;
+    lastAuthKey = nextKey;
+    updateBadge();
     render();
+    if (loggedInNow) {
+      const triggered = checkDueReminders();
+      deliverUnreadNotifications({ force: true, excludeIds: triggered });
+    }
+  });
+
+  window.setInterval(checkDueReminders, 15000);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', onStartup);
+  } else {
+    onStartup();
   }
 })();

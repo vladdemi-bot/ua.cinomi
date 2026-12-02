@@ -1,0 +1,319 @@
+/* Палітри дизайну та сезонні ефекти (лише для підписників) */
+
+:root {
+  --topbar-bg: rgba(16, 17, 22, 0.93);
+  --hero-glow: #262637;
+  --hero-mid: #181923;
+}
+
+:root[data-kino-theme="emerald"] {
+  --bg: #0b1411;
+  --panel: #12201b;
+  --muted: #9eb3aa;
+  --white: #f2f7f4;
+  --accent: #4ade80;
+  --line: rgba(154, 240, 190, 0.16);
+  --topbar-bg: rgba(11, 20, 17, 0.93);
+  --hero-glow: #183d2e;
+  --hero-mid: #10211b;
+}
+
+:root[data-kino-theme="amethyst"] {
+  --bg: #100e1c;
+  --panel: #1a172e;
+  --muted: #aba6c6;
+  --white: #f5f3ff;
+  --accent: #b388ff;
+  --line: rgba(185, 160, 255, 0.18);
+  --topbar-bg: rgba(16, 14, 28, 0.93);
+  --hero-glow: #2f2359;
+  --hero-mid: #191532;
+}
+
+:root[data-kino-theme="crimson"] {
+  --bg: #160d11;
+  --panel: #23141b;
+  --muted: #be9fa8;
+  --white: #fff4f6;
+  --accent: #ff5e6c;
+  --line: rgba(255, 130, 146, 0.18);
+  --topbar-bg: rgba(22, 13, 17, 0.93);
+  --hero-glow: #471c29;
+  --hero-mid: #241118;
+}
+
+:root[data-kino-theme="frost"] {
+  --bg: #0b131d;
+  --panel: #132030;
+  --muted: #9eb4cc;
+  --white: #f2f8ff;
+  --accent: #5cc8ff;
+  --line: rgba(130, 205, 255, 0.18);
+  --topbar-bg: rgba(11, 19, 29, 0.93);
+  --hero-glow: #1b3857;
+  --hero-mid: #111f30;
+}
+
+:root[data-kino-theme] .topbar {
+  background: var(--topbar-bg);
+}
+
+:root[data-kino-theme] .hero {
+  background: radial-gradient(ellipse at 76% 46%, var(--hero-glow) 0, var(--hero-mid) 34%, var(--bg) 72%);
+}
+
+:root[data-kino-theme] .hero:before {
+  background: linear-gradient(90deg, var(--bg) 6%, rgba(16, 17, 22, 0.65) 34%, transparent 76%);
+}
+
+:root[data-kino-theme] .planet {
+  background: radial-gradient(circle at 34% 32%, var(--accent) 0, #d96c46 22%, #483862 52%, var(--panel) 74%, var(--bg) 80%);
+}
+
+:root[data-kino-theme] .button-primary {
+  background: var(--accent);
+  color: #111318;
+}
+
+/* Сезонний сніг (лише для підписників) */
+#seasonalCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+#seasonalCanvas[hidden] {
+  display: none !important;
+}
+
+/* Бейдж рівня підписки біля профілю */
+.account-tier-badge,
+.profile-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.account-tier-badge[hidden],
+.profile-tier-badge[hidden] {
+  display: none !important;
+}
+
+.tier-pro {
+  background: rgba(103, 196, 75, 0.2);
+  color: #9be483;
+  border: 1px solid rgba(103, 196, 75, 0.55);
+}
+
+.tier-vip {
+  background: rgba(244, 185, 66, 0.22);
+  color: #ffd369;
+  border: 1px solid rgba(244, 185, 66, 0.6);
+}
+
+.tier-ultra {
+  background: linear-gradient(120deg, rgba(179, 136, 255, 0.3), rgba(92, 200, 255, 0.26));
+  color: #e2d4ff;
+  border: 1px solid rgba(179, 136, 255, 0.65);
+}
+
+/* Студія оформлення (палітра + сезонні фічі для підписників) */
+.subscriber-studio {
+  margin-top: 4px;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(12, 13, 18, 0.72);
+  display: grid;
+  gap: 14px;
+}
+
+.subscriber-studio.is-locked {
+  border-style: dashed;
+  border-color: rgba(244, 185, 66, 0.32);
+}
+
+.studio-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.studio-head strong {
+  display: block;
+  font-size: 14px;
+}
+
+.studio-head small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.studio-lock-pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  background: rgba(244, 185, 66, 0.15);
+  color: #f4c766;
+  border: 1px solid rgba(244, 185, 66, 0.35);
+}
+
+.studio-lock-pill.unlocked {
+  background: rgba(103, 196, 75, 0.16);
+  color: #9be483;
+  border-color: rgba(103, 196, 75, 0.45);
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.palette-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e7e8ef;
+  font: 600 11px Manrope, Arial, sans-serif;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
+}
+
+.palette-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.palette-btn.active {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.palette-btn.locked {
+  opacity: 0.68;
+}
+
+.palette-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+.palette-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.seasonal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.seasonal-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.seasonal-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  background: rgba(92, 200, 255, 0.14);
+  border: 1px solid rgba(92, 200, 255, 0.35);
+}
+
+.seasonal-info strong {
+  display: block;
+  font-size: 12px;
+}
+
+.seasonal-info small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.seasonal-toggle-btn {
+  padding: 8px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e6e7ee;
+  font: 700 11px Manrope, Arial, sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.seasonal-toggle-btn.active {
+  background: rgba(92, 200, 255, 0.22);
+  border-color: #5cc8ff;
+  color: #bde8ff;
+}
+
+.seasonal-toggle-btn.locked {
+  border-style: dashed;
+  color: #f4c766;
+}
+
+.profile-studio {
+  margin-top: 6px;
+  padding: 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(12, 13, 18, 0.65);
+  display: grid;
+  gap: 10px;
+}
+
+.profile-studio .palette-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .palette-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .palette-grid,
+  .profile-studio .palette-grid {
+    grid-template-columns: 1fr;
+  }
+}

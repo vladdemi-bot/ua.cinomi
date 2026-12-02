@@ -1,0 +1,588 @@
+/* Стилі тестового модуля оплати LiqPay (Sandbox) */
+.liqpay-promo {
+  margin-top: 8px;
+  margin-bottom: 24px;
+  padding: 26px 28px;
+  border: 1px solid rgba(119, 204, 93, 0.28);
+  border-radius: 14px;
+  background: radial-gradient(circle at top right, rgba(119, 204, 93, 0.14), transparent 55%),
+              linear-gradient(145deg, #171a22, #12141a);
+  display: grid;
+  gap: 20px;
+}
+
+.liqpay-promo-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.liqpay-promo-head h2 {
+  font-size: 23px;
+  margin: 6px 0 6px;
+  letter-spacing: -0.5px;
+}
+
+.liqpay-promo-head p {
+  margin: 0;
+  color: #b4b6c0;
+  font-size: 12px;
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+.liqpay-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(119, 204, 93, 0.15);
+  border: 1px solid rgba(119, 204, 93, 0.4);
+  color: #9be483;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.liqpay-plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.liqpay-plan-card {
+  background: rgba(16, 17, 22, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.liqpay-plan-card:hover {
+  border-color: rgba(119, 204, 93, 0.55);
+  transform: translateY(-2px);
+}
+
+.liqpay-plan-card.featured {
+  border-color: rgba(244, 185, 66, 0.45);
+  background: linear-gradient(160deg, rgba(244, 185, 66, 0.08), rgba(16, 17, 22, 0.85));
+}
+
+.liqpay-plan-tag {
+  align-self: flex-start;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #d6d7de;
+}
+
+.liqpay-plan-card.featured .liqpay-plan-tag {
+  background: rgba(244, 185, 66, 0.2);
+  color: var(--accent);
+}
+
+.liqpay-plan-card h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.liqpay-plan-price {
+  font-size: 24px;
+  font-weight: 800;
+  color: #9be483;
+}
+
+.liqpay-plan-price small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.liqpay-plan-desc {
+  margin: 0;
+  font-size: 11px;
+  color: #a9abb5;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.liqpay-pay-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #67c44b;
+  color: #0e160c;
+  font: 800 12px Manrope, Arial, sans-serif;
+  cursor: pointer;
+  transition: background 0.16s, transform 0.12s;
+}
+
+.liqpay-pay-btn:hover {
+  background: #7cd860;
+}
+
+.liqpay-pay-btn:active {
+  transform: scale(0.99);
+}
+
+.liqpay-pay-btn.secondary {
+  background: rgba(119, 204, 93, 0.14);
+  color: #9be483;
+  border: 1px solid rgba(119, 204, 93, 0.35);
+}
+
+.liqpay-pay-btn.secondary:hover {
+  background: rgba(119, 204, 93, 0.24);
+}
+
+.liqpay-inline-btn {
+  width: auto;
+  padding: 11px 16px;
+}
+
+.liqpay-custom-amount {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.liqpay-custom-amount input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: #101116;
+  color: #fff;
+  font: 700 12px Manrope, Arial, sans-serif;
+}
+
+.liqpay-custom-amount span {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.liqpay-locked-price-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(103, 196, 75, 0.35);
+  background: rgba(103, 196, 75, 0.08);
+  font-size: 12px;
+}
+
+.liqpay-locked-price-box span {
+  color: #b7ebc7;
+  font-weight: 600;
+}
+
+.liqpay-locked-price-box strong {
+  font-size: 16px;
+  color: #9be483;
+}
+
+.liqpay-plan-perks {
+  margin: 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 4px;
+  font-size: 11px;
+  color: #b8bac5;
+  flex: 1;
+}
+
+/* Діалог LiqPay Checkout */
+.liqpay-dialog {
+  width: min(560px, 95vw);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: #161820;
+  color: #f5f4f2;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+}
+
+.liqpay-dialog::backdrop {
+  background: rgba(5, 6, 10, 0.8);
+  backdrop-filter: blur(6px);
+}
+
+.liqpay-modal-inner {
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.liqpay-brand-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-right: 36px;
+}
+
+.liqpay-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.liqpay-logo-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #67c44b;
+  color: #0e160c;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.liqpay-logo span:last-child {
+  color: #7cd860;
+}
+
+.liqpay-sandbox-pill {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(244, 185, 66, 0.16);
+  color: #f4c766;
+  border: 1px solid rgba(244, 185, 66, 0.35);
+}
+
+.liqpay-order-summary {
+  background: #101117;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.liqpay-order-summary strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 3px;
+}
+
+.liqpay-order-summary small {
+  display: block;
+  color: #9395a0;
+  font-size: 11px;
+}
+
+.liqpay-order-total {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.liqpay-order-total b {
+  font-size: 22px;
+  color: #7cd860;
+}
+
+.liqpay-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #101117;
+  border: 1px solid var(--line);
+}
+
+.liqpay-mode-tab {
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 10px;
+  background: transparent;
+  color: #a1a3ae;
+  font: 700 11px Manrope, Arial, sans-serif;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.liqpay-mode-tab.active {
+  background: #232634;
+  color: #fff;
+}
+
+.liqpay-test-cards {
+  display: grid;
+  gap: 8px;
+}
+
+.liqpay-test-cards-label {
+  font-size: 11px;
+  color: #b5b7c2;
+  font-weight: 600;
+}
+
+.liqpay-card-presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.liqpay-preset-btn {
+  padding: 8px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #1d1f29;
+  color: #e4e5ec;
+  text-align: left;
+  cursor: pointer;
+  font: 600 10px Manrope, Arial, sans-serif;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.liqpay-preset-btn:hover,
+.liqpay-preset-btn.selected {
+  border-color: #67c44b;
+  background: rgba(103, 196, 75, 0.14);
+}
+
+.liqpay-preset-btn b {
+  display: block;
+  font-size: 11px;
+  margin-bottom: 2px;
+  color: #fff;
+}
+
+.liqpay-preset-btn span {
+  color: #9da0ad;
+  font-size: 10px;
+}
+
+.liqpay-form {
+  display: grid;
+  gap: 12px;
+}
+
+.liqpay-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 11px;
+  color: #bfc1cc;
+}
+
+.liqpay-form input,
+.liqpay-form select {
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #101117;
+  color: #fff;
+  font: 600 12px Manrope, Arial, sans-serif;
+  outline: none;
+}
+
+.liqpay-form input:focus,
+.liqpay-form select:focus {
+  border-color: #67c44b;
+}
+
+.liqpay-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.liqpay-3ds-box {
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(244, 185, 66, 0.1);
+  border: 1px solid rgba(244, 185, 66, 0.35);
+  display: grid;
+  gap: 10px;
+}
+
+.liqpay-3ds-box p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #f6dfad;
+}
+
+.liqpay-result-box {
+  padding: 16px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: #101117;
+  display: grid;
+  gap: 8px;
+}
+
+.liqpay-result-box.success {
+  border-color: rgba(103, 196, 75, 0.55);
+  background: rgba(103, 196, 75, 0.1);
+}
+
+.liqpay-result-box.error {
+  border-color: rgba(235, 87, 87, 0.55);
+  background: rgba(235, 87, 87, 0.1);
+}
+
+.liqpay-result-box h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.liqpay-result-box p {
+  margin: 0;
+  font-size: 12px;
+  color: #c8cad4;
+  line-height: 1.5;
+}
+
+.liqpay-tech-details {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #101117;
+  font-size: 11px;
+}
+
+.liqpay-tech-details summary {
+  padding: 10px 12px;
+  cursor: pointer;
+  color: #b7b9c4;
+  font-weight: 700;
+}
+
+.liqpay-tech-pre {
+  margin: 0;
+  padding: 0 12px 12px;
+  color: #9be483;
+  font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.liqpay-sandbox-hint {
+  margin: 0;
+  padding: 11px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #b4b6c2;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Профіль: PRO статус і тестова історія LiqPay */
+.profile-liqpay-box {
+  margin: 14px 0;
+  padding: 14px;
+  border: 1px solid rgba(103, 196, 75, 0.35);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(103, 196, 75, 0.1), #111218);
+  display: grid;
+  gap: 10px;
+}
+
+.profile-liqpay-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.profile-liqpay-status {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #c5c6cf;
+}
+
+.profile-liqpay-status.active {
+  background: rgba(103, 196, 75, 0.2);
+  color: #9be483;
+}
+
+.profile-liqpay-history {
+  display: grid;
+  gap: 6px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.profile-liqpay-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 11px;
+}
+
+.profile-liqpay-item small {
+  display: block;
+  color: #8f919c;
+  font-size: 10px;
+}
+
+.movie-purchased-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: rgba(103, 196, 75, 0.16);
+  border: 1px solid rgba(103, 196, 75, 0.4);
+  color: #9be483;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .liqpay-plans {
+    grid-template-columns: 1fr;
+  }
+  .liqpay-promo {
+    margin-left: 5%;
+    margin-right: 5%;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 520px) {
+  .liqpay-card-presets {
+    grid-template-columns: 1fr;
+  }
+}
